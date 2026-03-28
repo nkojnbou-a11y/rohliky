@@ -1,106 +1,151 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Football Scoreboard</title>
+    <title>Ligová tabuľka</title>
     <style>
         body {
-            background: #0b0f1a;
-            color: white;
+            background: #111;
             font-family: Arial;
+            color: white;
             text-align: center;
         }
 
-        .scoreboard {
-            margin-top: 100px;
-            background: #111827;
-            padding: 40px;
-            border-radius: 20px;
-            display: inline-block;
-            box-shadow: 0 0 30px rgba(0,255,200,0.2);
+        h1 {
+            margin-top: 30px;
         }
 
-        .teams {
-            font-size: 30px;
-            margin-bottom: 20px;
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            max-width: 700px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
         }
 
-        .score {
-            font-size: 80px;
-            margin: 20px 0;
+        th, td {
+            padding: 10px;
+            text-align: center;
         }
 
-        .time {
-            font-size: 25px;
-            color: #00ffcc;
+        th {
+            background: black;
+        }
+
+        tr:nth-child(even) {
+            background: #222;
+        }
+
+        tr:nth-child(odd) {
+            background: #2b2b2b;
+        }
+
+        .pozicia {
+            font-weight: bold;
+        }
+
+        /* farebné pásy */
+        .top { border-left: 6px solid cyan; }
+        .stred { border-left: 6px solid orange; }
+        .dole { border-left: 6px solid purple; }
+
+        input {
+            width: 40px;
+            text-align: center;
+            background: transparent;
+            color: white;
+            border: 1px solid #444;
         }
 
         button {
-            margin: 10px;
+            margin-top: 15px;
             padding: 10px 20px;
-            font-size: 18px;
             border: none;
+            background: #00ffcc;
             border-radius: 10px;
             cursor: pointer;
-            background: #00ffcc;
         }
     </style>
 </head>
 <body>
 
-<div class="scoreboard">
-    <div class="teams">
-        <span id="team1">Team A</span> vs <span id="team2">Team B</span>
-    </div>
+<h1>LIGOVÁ TABUĽKA</h1>
 
-    <div class="score">
-        <span id="score1">0</span> : <span id="score2">0</span>
-    </div>
+<table id="tabulka">
+    <tr>
+        <th>POR</th>
+        <th>KLUB</th>
+        <th>V</th>
+        <th>R</th>
+        <th>P</th>
+        <th>BODY</th>
+    </tr>
 
-    <div class="time" id="time">00:00</div>
+    <tr class="top">
+        <td class="pozicia">1</td>
+        <td>Tím 1</td>
+        <td><input value="17"></td>
+        <td><input value="6"></td>
+        <td><input value="1"></td>
+        <td class="body">0</td>
+    </tr>
 
-    <br>
+    <tr class="top">
+        <td class="pozicia">2</td>
+        <td>Tím 2</td>
+        <td><input value="12"></td>
+        <td><input value="8"></td>
+        <td><input value="4"></td>
+        <td class="body">0</td>
+    </tr>
 
-    <button onclick="goal(1)">Goal Team A</button>
-    <button onclick="goal(2)">Goal Team B</button>
-    <br>
-    <button onclick="startTimer()">Start</button>
-    <button onclick="reset()">Reset</button>
-</div>
+    <tr class="stred">
+        <td class="pozicia">3</td>
+        <td>Tím 3</td>
+        <td><input value="10"></td>
+        <td><input value="5"></td>
+        <td><input value="9"></td>
+        <td class="body">0</td>
+    </tr>
+
+    <tr class="stred">
+        <td class="pozicia">4</td>
+        <td>Tím 4</td>
+        <td><input value="8"></td>
+        <td><input value="6"></td>
+        <td><input value="10"></td>
+        <td class="body">0</td>
+    </tr>
+
+    <tr class="dole">
+        <td class="pozicia">5</td>
+        <td>Tím 5</td>
+        <td><input value="5"></td>
+        <td><input value="4"></td>
+        <td><input value="15"></td>
+        <td class="body">0</td>
+    </tr>
+
+</table>
+
+<button onclick="vypocitajBody()">Vypočítať body</button>
 
 <script>
-let score1 = 0;
-let score2 = 0;
-let seconds = 0;
-let timer;
+function vypocitajBody() {
+    let riadky = document.querySelectorAll("#tabulka tr");
 
-function goal(team) {
-    if (team === 1) {
-        score1++;
-        document.getElementById("score1").innerText = score1;
-    } else {
-        score2++;
-        document.getElementById("score2").innerText = score2;
-    }
-}
+    riadky.forEach((riadok, index) => {
+        if (index === 0) return;
 
-function startTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => {
-        seconds++;
-        let min = String(Math.floor(seconds / 60)).padStart(2, '0');
-        let sec = String(seconds % 60).padStart(2, '0');
-        document.getElementById("time").innerText = min + ":" + sec;
-    }, 1000);
-}
+        let inputy = riadok.querySelectorAll("input");
+        let vyhry = parseInt(inputy[0].value) || 0;
+        let remizy = parseInt(inputy[1].value) || 0;
 
-function reset() {
-    score1 = 0;
-    score2 = 0;
-    seconds = 0;
-    document.getElementById("score1").innerText = "0";
-    document.getElementById("score2").innerText = "0";
-    document.getElementById("time").innerText = "00:00";
-    clearInterval(timer);
+        let body = (vyhry * 3) + remizy;
+
+        riadok.querySelector(".body").innerText = body;
+    });
 }
 </script>
 
